@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Gallery – Vibe Coded</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 20px 35px -10px rgba(79, 70, 229, 0.22);
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --border: #1e293b;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 20px 35px -10px rgba(129, 140, 248, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2.5rem 1.25rem;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    #theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.3s ease;
+    }
+
+    #theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease,
+                  background-color 0.35s ease;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.12s; }
+    .card:nth-child(3) { animation-delay: 0.24s; }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .card-media {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+
+    .card:nth-child(2) .card-media {
+      background: linear-gradient(135deg, #ec4899, #f97316);
+    }
+
+    .card:nth-child(3) .card-media {
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.07);
+    }
+
+    .card-body {
+      padding: 1.35rem;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 1.15rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Studio Drop — 3-Card Gallery</h1>
+        <p class="subtitle">Hover a card, toggle light/dark mode, and watch the entrance motion.</p>
+      </div>
+      <button id="theme-toggle" type="button" aria-label="Toggle color theme">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark Mode</span>
+      </button>
+    </header>
+
+    <main class="gallery">
+      <article class="card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Wireless Studio Headphones" />
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="card-title">Aura ANC Headphones</h2>
+            <span class="price">$149</span>
+          </div>
+          <p class="card-desc">Adaptive noise cancellation, 40-hour battery life, and plush memory-foam earcups for all-day focus.</p>
+          <button class="btn add-btn" type="button" data-product="Aura ANC Headphones">Add to Bag</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Minimalist Smart Watch" />
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="card-title">Chrono Pulse Watch</h2>
+            <span class="price">$199</span>
+          </div>
+          <p class="card-desc">Sapphire glass face, titanium bezel, and health telemetry with a clean daylight-readable display.</p>
+          <button class="btn add-btn" type="button" data-product="Chrono Pulse Watch">Add to Bag</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" alt="Mechanical Keyboard" />
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="card-title">Tactile 75 Keyboard</h2>
+            <span class="price">$129</span>
+          </div>
+          <p class="card-desc">Hot-swappable switches, PBT keycaps, and low-latency wireless mode built for fast coding sessions.</p>
+          <button class="btn add-btn" type="button" data-product="Tactile 75 Keyboard">Add to Bag</button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    const savedTheme = localStorage.getItem("vibe-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme);
+    }
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("vibe-theme", theme);
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light Mode";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark Mode";
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    document.querySelectorAll(".add-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const original = btn.textContent;
+        btn.textContent = "Added ✓";
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1200);
+      });
+    });
+  </script>
+</body>
+</html>
